@@ -44,3 +44,77 @@ body {
     background-color: var(--background-color);
     color: var(--text-color);
 }
+
+/* =========================
+   Responsive: Mobile First
+========================= */
+
+/* 공통 이미지 설정 */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 공통 컨테이너 */
+.container {
+    width: 100%;
+    padding: 16px;
+    margin: 0 auto;
+}
+
+/* 네비게이션 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-toggle {
+    display: block;
+}
+
+.nav-menu {
+    display: none;
+}
+
+/* 프로젝트 카드 */
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+    gap: 24px;
+}
+
+/* 히어로 제목 */
+.hero-title {
+    font-size: clamp(2rem, 5vw, 4rem);
+}
+
+/* 태블릿 */
+@media (min-width: 768px) {
+
+    .container {
+        padding: 32px;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 24px;
+    }
+}
+
+/* 데스크톱 */
+@media (min-width: 1024px) {
+
+    .container {
+        max-width: 1200px;
+    }
+
+}
