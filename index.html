@@ -1,45 +1,228 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="개인 포트폴리오 웹사이트"
+    >
+
     <title>My Portfolio</title>
 
-    <link rel="stylesheet" href="./css/style.css">
-    <script src="./js/main.js" defer></script>
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
 </head>
-<header class="header">
-    <a href="#hero" class="logo">Portfolio</a>
 
-    <button class="menu-toggle" aria-label="메뉴 열기">
-        ☰
-    </button>
-
-    <nav class="nav-menu">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
 <body>
 
-    <h1>My Portfolio</h1>
+    <!-- Header -->
+    <header id="header">
+        <!-- 로고, 네비게이션, 테마 버튼 -->
+    </header>
 
-    <div class="container">
-    <div>Home</div>
-    <div>About</div>
-    <div>Projects</div>
+    <!-- Main -->
+    <main>
 
-    <button id="themeButton">
-        다크모드 전환
-    </button>
-    </div>
-    <p id="count">0</p>
-    <button id="incrementBtn" type="button">
-        클릭
-    </button>
-    
-    
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <p class="hero-subtitle">Hello, I'm</p>
+
+                    <h1>Hena</h1>
+
+                    <h2>Aspiring Server Developer</h2>
+
+                    <p class="hero-description">서버 개발자를 목표로 공부하고 있습니다. 데이터베이스와 네트워크에 관심이 있습니다.</p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn">
+                            프로젝트 보기
+                        </a>
+
+                        <a href="#contact" class="btn btn-outline">연락하기</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="images/profile.png" alt="프로필 이미지">
+                    </div>
+
+                    <div class="about-text">
+                        <h3>안녕하세요!</h3>
+                        <p>저는 서버 개발자를 목표로 공부하고 있습니다.</p>
+                        <p>데이터베이스, 네트워크, 운영체제 등 컴퓨터 과학의 기본기를 쌓고 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="skills">
+            <div class="container">
+                <h2 class="section-title">Skills</h2>
+
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <h3>Frontend</h3>
+                        <ul>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Backend</h3>
+                        <ul>
+                            <li>Python</li>
+                            <li>Java</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Database</h3>
+                        <ul>
+                            <li>MySQL</li>
+                            <li>SQLite</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Tools</h3>
+                        <ul>
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>VS Code</li>
+                        </ul>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="projects">
+            <div class="container">
+
+                <h2 class="section-title">
+                    My Projects
+                </h2>
+
+                <p class="section-description">
+                    제가 진행한 프로젝트를 소개합니다.
+                </p>
+
+                <div
+                    id="repositoryList"
+                    class="repository-list"
+                    aria-live="polite"
+                >
+                    <p class="loading-message">
+                        저장소를 불러오는 중...
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact">
+            <div class="container">
+
+                <h2 class="section-title">
+                    Contact
+                </h2>
+
+                <p>
+                    궁금한 점이 있다면 연락해 주세요.
+                </p>
+
+                <form id="contactForm">
+
+                    <div class="form-group">
+                        <label for="name">이름</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            required
+                            minlength="2"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">이메일</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">메시지</label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            required
+                            minlength="10"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit">
+                        메시지 보내기
+                    </button>
+
+                    <p id="formMessage" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+
+            <p>
+                &copy; 2026 Hena. All rights reserved.
+            </p>
+
+            <div class="footer-links">
+                <a
+                    href="https://github.com/본인아이디"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
 </body>
 </html>

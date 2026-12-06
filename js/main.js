@@ -4,8 +4,6 @@ themeButton.addEventListener("click", () => {
     document.body.classList.toggle("dark");
 });
 
-
-
 let count = 0
 
 const countDisplay = document.querySelector("#count");
