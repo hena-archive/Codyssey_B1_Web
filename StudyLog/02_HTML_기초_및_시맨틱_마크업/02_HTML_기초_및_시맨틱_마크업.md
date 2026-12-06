@@ -113,3 +113,43 @@ button.addEventListener("click", () => {
 ```
 </details>
 
+
+## 4. DOM (Document Object Model)
+브라우저는 HTML을 읽고 이를 DOM이라는 객체 트리 형태로 구성
+1. HTML은 문서의 마크업이다.
+2. DOM은 브라우저가 HTML 문서를 객체 트리로 표현한 것이다.
+3. JavaScript는 DOM API를 이용해 요소를 선택하고 변경할 수 있다.있어.
+
+
+<details>
+<summary>HTML 코드</summary>
+
+```HTML
+<body>
+    <h1>Portfolio</h1>
+
+    <section>
+        <h2>About Me</h2>
+        <p>Hello!</p>
+    </section>
+</body>
+```
+</details>
+
+<details>
+<summary>DOM 형태</summary>
+
+```
+document
+ └── html
+      ├── head
+      └── body
+           ├── h1
+           │    └── "Portfolio"
+           └── section
+                ├── h2
+                │    └── "About Me"
+                └── p
+                     └── "Hello!"
+```
+</details>

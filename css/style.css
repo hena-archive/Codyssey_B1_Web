@@ -118,3 +118,14 @@ img {
     }
 
 }
+
+
+body {
+    background-color: white;
+    color: black;
+}
+
+body.dark {
+    background-color: #121212;
+    color: white;
+}
