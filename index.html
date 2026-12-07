@@ -1,13 +1,33 @@
+<!-- 문서 형식 선언(Document Type Declaration) -->
+<!-- 표준 HTML5 문법으로 작성되었음을 알려 표준 모드(Standards Mode)로 렌더링하도록 지시하는 역할 -->
+<!-- 쿼크 모드(Quirks Mode)? 찾아보기 -->
 <!DOCTYPE html>
+
+<!-- 케밥 케이스(kebab-case) - 소문자 + `-` -->
+<!-- 이름은 자율임 -->
 <html lang="ko" data-theme="light">
+
+<!-- 메타데이터와 리소스 연결 정보 담기 -->
 <head>
+  <!-- 문서 인코딩을 UTF-8 -->
   <meta charset="UTF-8">
+
+  <!-- 문서 인코딩을 UTF-8 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 검색 시에 보여줄 문장 -->
   <meta name="description" content="개발자 포트폴리오 웹사이트입니다.">
+
+  <!-- 검색 엔진 또는 페이지 이름 -->
   <title>개발자 포트폴리오</title>
+
+  <!-- 외부 리소스 연결 선언 -->
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- 코드를 불러오거나 직접 실행한다"는 실행 태그 -->
   <script src="js/main.js" defer></script>
 </head>
+
 <body>
   <header class="header" id="header">
     <div class="container nav">
@@ -33,6 +53,7 @@
   </header>
 
   <main>
+    
     <section class="hero section" id="home">
       <div class="container hero-content reveal">
         <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
