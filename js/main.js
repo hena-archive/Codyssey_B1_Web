@@ -3,9 +3,8 @@
    Before publishing, replace GITHUB_USERNAME below.
 ===================================================== */
 
-const GITHUB_USERNAME = "YOUR_GITHUB_USERNAME";
-const GITHUB_API_URL =
-  `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`;
+const GITHUB_USERNAME = "hena-archive";
+const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`;
 
 /* Run after the HTML document has been parsed. */
 document.addEventListener("DOMContentLoaded", () => {
