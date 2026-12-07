@@ -161,6 +161,7 @@
       </div>
     </section>
 
+    <!-- contact section -->
     <section class="section section-alt" id="contact">
       <div class="container reveal">
         <p class="eyebrow">GET IN TOUCH</p>
@@ -168,9 +169,23 @@
         <p class="section-description">아래 양식을 작성해 메시지를 남겨주세요.</p>
 
         <form class="contact-form" id="contactForm">
+          <!-- label을 클릭해도 input이 클릭된다. -->
+          <!-- 스크린 리더가 입력창의 이름을 정확히 읽을 수 있다? -->
+          <!-- 스크린 리더(Screen Reader)는 화면의 글자나 버튼, 입력창, 이미지 설명 등을 음성으로 읽어 주거나 점자 디스플레이로 변환해 주는 보조공학 소프트웨어입니다. -->
+          <!-- label -> 폼 제어(form-associated) 요소에만 연결 -->
           <label for="name">이름</label>
-          <input id="name" name="name" type="text" placeholder="이름을 입력하세요"
-            required minlength="2" autocomplete="name">
+          <!--  • type="text": 일반 한 줄 텍스트 입력창 (이름, 제목 등)
+                • type="email": 이메일 전용 입력창 (@가 빠지면 브라우저가 전송을 막고 경고함)
+                • type="password": 입력한 글자가 ••••로 가려지는 비밀번호 창
+                • type="submit": 폼 내용을 전송하는 제출 버튼
+          -->
+          <input 
+            id="name" 
+            name="name" 
+            type="text" 
+            placeholder="이름을 입력하세요"
+            required minlength="2" 
+            autocomplete="name">
 
           <label for="email">이메일</label>
           <input id="email" name="email" type="email" placeholder="name@example.com"
@@ -181,6 +196,8 @@
             placeholder="메시지를 10자 이상 입력하세요" required minlength="10"></textarea>
 
           <button class="button button-primary" type="submit">입력 확인</button>
+
+          <!-- 전송 시 상태 문구 -->
           <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
         </form>
         <p class="form-note">
