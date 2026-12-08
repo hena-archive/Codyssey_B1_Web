@@ -205,15 +205,26 @@
         </p>
       </div>
     </section>
-  </main>
 
+  <!-- 맺음말 -->
   <footer class="footer">
     <div class="container footer-content">
+      <!-- id="currentYear 알아서 현재 년을 지정 -->
       <p>© <span id="currentYear"></span> My Portfolio. All rights reserved.</p>
-      <a id="githubProfileLink" href="https://github.com/" target="_blank"
-        rel="noopener noreferrer">GitHub</a>
+      <!--  -->
+      <a  id="githubProfileLink" 
+          href="https://github.com/hena-archive" 
+          target="_top"
+          rel="noopener noreferrer">GitHub</a>
     </div>
   </footer>
+  <!-- 
+  • noopener (보안 & 성능 방어)
+	  • 원래 새 탭이 열리면, 새로 열린 사이트의 JavaScript(window.opener)가 원래 내 포트폴리오 창을 마음대로 조종할 수 있습니다.
+	  • 악성 사이트로 연결된 경우 원래 내 탭을 가짜 로그인 화면으로 몰래 바꿔치기하는 탭내빙(Tabnabbing) 피싱 공격이 가능해지는데, noopener를 적으면 새 탭과 내 원래 탭의 연결 고리를 완전히 끊어 이를 차단합니다.
+  • noreferrer (유입 경로 숨김)
+	  • 새 탭으로 넘어갈 때 상대방 사이트 서버에 "방문자가 어느 주소(내 사이트)를 클릭해서 넘어왔는지(Referer 헤더)" 정보를 보내지 않도록 숨겨줍니다.
+	  • 또한 구형 브라우저에서 noopener가 작동하지 않을 때 noopener와 똑같은 보안 효과까지 함께 내주는 역할을 합니다. -->
 
   <button class="scroll-top-button" id="scrollTopButton"
     type="button" aria-label="맨 위로 이동">↑</button>
