@@ -195,7 +195,7 @@ async function initGithubProjects() {
     }
 
     const fragment = document.createDocumentFragment();
-
+    
     repositories
       .filter((repo) => !repo.fork)
       .slice(0, 6)
@@ -203,14 +203,16 @@ async function initGithubProjects() {
         fragment.appendChild(createRepositoryCard(repo));
       });
 
+      console.log("qwer", fragment.childElementCount)
+    
     if (fragment.childElementCount === 0) {
       status.textContent = "표시할 원본 저장소가 없습니다.";
       repositoryList.replaceChildren(createEmptyState("표시할 프로젝트가 없습니다."));
       return;
     }
 
-    repositoryList.replaceChildren(fragment);
     status.textContent = `공개 저장소 ${fragment.childElementCount}개를 불러왔습니다.`;
+    repositoryList.replaceChildren(fragment);
   } catch (error) {
     console.error(error);
     status.textContent =
