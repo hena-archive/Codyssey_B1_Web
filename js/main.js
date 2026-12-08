@@ -6,8 +6,9 @@
 const GITHUB_USERNAME = "hena-archive";
 const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`;
 
-/* Run after the HTML document has been parsed. */
+// DOM 트리를 완성했을 때 발생
 document.addEventListener("DOMContentLoaded", () => {
+  // 테마 초기화
   initTheme();
   initNavigation();
   initScroll();
@@ -17,15 +18,18 @@ document.addEventListener("DOMContentLoaded", () => {
   setCurrentYear();
 });
 
-/* ------------------------------
-   1. Theme: event -> state -> render
------------------------------- */
+// 테마 초기화 함수
 function initTheme() {
   const themeButton = document.querySelector("#themeButton");
+  
+  // 문자열 또는 null 반환
   const savedTheme = localStorage.getItem("portfolio-theme");
+
+  // 컴퓨터 다크 모드 선호도 확인
   const prefersDark = window.matchMedia &&
     window.matchMedia("(prefers-color-scheme: dark)").matches;
 
+  
   const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
   applyTheme(initialTheme);
 
@@ -47,9 +51,7 @@ function initTheme() {
   }
 }
 
-/* ------------------------------
-   2. Mobile navigation
------------------------------- */
+// 네비게이션 초기화
 function initNavigation() {
   const menuButton = document.querySelector("#menuButton");
   const navMenu = document.querySelector("#navMenu");
@@ -185,7 +187,7 @@ async function initGithubProjects() {
     }
 
     const repositories = await response.json();
-
+    console.log(repositories)
     if (!Array.isArray(repositories) || repositories.length === 0) {
       status.textContent = "공개된 저장소가 없습니다.";
       repositoryList.replaceChildren(createEmptyState("표시할 프로젝트가 없습니다."));

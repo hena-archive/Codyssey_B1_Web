@@ -2,7 +2,10 @@
    1. Theme variables and reset
 ------------------------------ */
 :root {
+  /* css 표준임 */
   color-scheme: light;
+
+  /* 사용자 지정 */
   --bg: #ffffff;
   --surface: #f5f7fb;
   --surface-strong: #e9edf5;
@@ -19,6 +22,13 @@
   --transition: 0.25s ease;
 }
 
+/* | 구분 | 예시 (`:root` 기준) | 정체 | 특징과 역할 | */
+/* | :--- | :--- | :--- | :--- | */
+/* | **하이픈 없음** | `color`, `padding` (표준 속성)<br>`radius` (임의 변수로 쓸 때) | 표준 단일 단어 속성 또는 일반 식별자 | 브라우저가 정한 단일 단어 속성(`color` 등)은 동작하지만, 임의의 CSS 변수 이름으로 쓰면 **유효하지 않아 무시됩니다.** | */
+/* | **하이픈 하나 (`-`)** | `color-scheme`, `background-color` | **CSS 표준 속성 이름** | 브라우저가 미리 정해 둔 내장 속성입니다. 여러 단어를 이어 적는 케밥 케이스(kebab-case) 표기법을 따릅니다. | */
+/* | **하이픈 둘 (`--`)** | `--bg`, `--primary`, `--radius` | **CSS 커스텀 프로퍼티 (CSS 변수)** | 개발자가 직접 이름과 값을 정해 저장하는 변수입니다. `var(--bg)` 형태로 꺼내 씁니다. | */
+
+/* html 속성 이름이 dark일 때 처음에 light로 해놨음 */
 [data-theme="dark"] {
   color-scheme: dark;
   --bg: #111827;
@@ -33,14 +43,19 @@
   --shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
 }
 
+/* 전체 선택자(Universal Selector) */
 * {
+  /* content-box(기본값) vs border-box */
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 html {
+  /* 페이지 내 해시 링크(href="#contact")를 누르거나 스크롤 이동을 할 때, 순간이동처럼 뚝 끊기지 않고 부드럽게 미끄러지듯 스크롤 */
   scroll-behavior: smooth;
+  
+  /* 가리지 않게 하는건데 흠... */
   scroll-padding-top: calc(var(--header-height) + 16px);
 }
 
@@ -48,8 +63,11 @@ body {
   min-width: 320px;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR",
-    sans-serif;
+  
+  /* 왼쪽부터 하나씩 선택 */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+
+  /* 비율 고정시키는 애 */
   line-height: 1.7;
   transition: background var(--transition), color var(--transition);
 }
@@ -59,14 +77,11 @@ a {
   text-decoration: none;
 }
 
-button,
-input,
-textarea {
+button, input, textarea {
   font: inherit;
 }
 
-button,
-a {
+button, a {
   -webkit-tap-highlight-color: transparent;
 }
 
