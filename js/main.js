@@ -194,17 +194,27 @@ async function initGithubProjects() {
       return;
     }
 
-    const fragment = document.createDocumentFragment();
+    // const fragment = document.createDocumentFragment();
     
-    repositories
+    // repositories
+    //   .filter((repo) => !repo.fork)
+    //   .slice(0, 6)
+    //   .forEach((repo) => {
+    //     fragment.appendChild(createRepositoryCard(repo));
+    //   });
+
+    //   console.log("qwer", fragment.childElementCount)
+    
+    const cards = repositories
       .filter((repo) => !repo.fork)
       .slice(0, 6)
-      .forEach((repo) => {
-        fragment.appendChild(createRepositoryCard(repo));
-      });
+      .map((repo) => createRepositoryCard(repo));
 
-      console.log("qwer", fragment.childElementCount)
-    
+    const fragment = document.createDocumentFragment();
+
+    fragment.append(...cards);
+
+
     if (fragment.childElementCount === 0) {
       status.textContent = "표시할 원본 저장소가 없습니다.";
       repositoryList.replaceChildren(createEmptyState("표시할 프로젝트가 없습니다."));
