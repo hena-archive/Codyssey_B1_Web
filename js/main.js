@@ -182,6 +182,8 @@ async function initGithubProjects() {
   try {
     const response = await fetch(GITHUB_API_URL);
 
+    console
+
     if (!response.ok) {
       throw new Error(`GitHub API 오류: ${response.status}`);
     }

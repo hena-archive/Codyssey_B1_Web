@@ -98,10 +98,17 @@ textarea:focus-visible {
   margin-inline: auto;
 }
 
+/* 모바일 기본 */
 .section {
-  padding: 104px 0;
+  padding: 78px 0;
 }
 
+/* 데스크톱 */
+@media (min-width: 769px) {
+  .section {
+    padding: 104px 0;
+  }
+}
 .section-alt {
   background: var(--surface);
 }
@@ -310,14 +317,35 @@ textarea:focus-visible {
 /* ------------------------------
    4. About and skills
 ------------------------------ */
-.about-content {
+/* .about-content {
   display: grid;
   max-width: 850px;
   grid-template-columns: 220px 1fr;
   align-items: center;
   gap: 42px;
   margin: 0 auto;
+} */
+
+/* 모바일 기본 */
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+  margin: 0 auto;
 }
+
+/* 데스크톱 */
+@media (min-width: 769px) {
+  .about-content {
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 42px;
+    text-align: left;
+  }
+}
+
 
 .profile-placeholder {
   display: grid;
@@ -595,7 +623,7 @@ textarea:focus-visible {
     margin-left: auto;
   }
 
-  .nav-menu {
+  /* .nav-menu {
     position: absolute;
     top: calc(var(--header-height) - 1px);
     right: 5%;
@@ -609,7 +637,17 @@ textarea:focus-visible {
     border-radius: 14px;
     background: var(--bg);
     box-shadow: var(--shadow);
-  }
+  } */
+
+  .nav-menu {
+  position: absolute;
+  top: calc(var(--header-height) - 1px);
+  right: 5%;
+  left: 5%;
+  display: none;
+  flex-direction: column;
+  gap: 0;
+}
 
   .nav-menu.open {
     display: flex;
@@ -618,6 +656,20 @@ textarea:focus-visible {
   .nav-menu a {
     display: block;
     padding: 12px;
+  }
+
+  /* 데스크톱 */
+  @media (min-width: 769px) {
+    .menu-button {
+      display: none;
+    }
+
+    .nav-menu {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      gap: 30px;
+    }
   }
 
   .about-content {
@@ -632,24 +684,27 @@ textarea:focus-visible {
   }
 }
 
-@media (max-width: 480px) {
-  .hero h1 {
-    font-size: clamp(2.35rem, 11vw, 3.2rem);
-  }
+/* 모바일 기본 */
+.hero-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
 
+.footer-content {
+  flex-direction: column;
+  text-align: center;
+}
+
+/* 태블릿 이상 */
+@media (min-width: 481px) {
   .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    align-items: center;
   }
 
   .footer-content {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .scroll-top-button {
-    right: 16px;
-    bottom: 16px;
+    flex-direction: row;
+    text-align: left;
   }
 }
 
